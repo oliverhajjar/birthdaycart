@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Happy Birthday Gracia ❤️</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+            color: white;
+
+            background: linear-gradient(-45deg,
+                    #0f172a,
+                    #1e293b,
+                    #2d1b69,
+                    #0f172a);
+
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(#ff4d8d, #ff7eb3);
+            border-radius: 20px;
+        }
+
+        .navbar {
+
+            position: fixed;
+
+            top: 20px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 90%;
+            max-width: 1100px;
+
+            padding: 18px 35px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            background: rgba(255, 255, 255, .08);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, .1);
+
+            border-radius: 20px;
+
+            z-index: 1000;
+        }
+
+        .logo {
+
+            font-size: 22px;
+
+            font-weight: 700;
+
+            color: #ff9ac2;
+        }
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 30px;
+        }
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: #d1d5db;
+
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+
+            color: #ff6b9d;
+        }
+
+        .hearts {
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -1;
+        }
+
+        .hearts span {
+
+            position: absolute;
+
+            bottom: -100px;
+
+            font-size: 28px;
+
+            opacity: .35;
+
+            animation: floatHearts linear infinite;
+        }
+
+        .hearts span:nth-child(1) {
+            left: 8%;
+            animation-duration: 16s;
+        }
+
+        .hearts span:nth-child(2) {
+            left: 20%;
+            animation-duration: 20s;
+            animation-delay: 2s;
+        }
+
+        .hearts span:nth-child(3) {
+            left: 35%;
+            animation-duration: 18s;
+            animation-delay: 4s;
+        }
+
+        .hearts span:nth-child(4) {
+            left: 50%;
+            animation-duration: 15s;
+        }
+
+        .hearts span:nth-child(5) {
+            left: 65%;
+            animation-duration: 19s;
+            animation-delay: 3s;
+        }
+
+        .hearts span:nth-child(6) {
+            left: 80%;
+            animation-duration: 17s;
+            animation-delay: 1s;
+        }
+
+        .hearts span:nth-child(7) {
+            left: 92%;
+            animation-duration: 21s;
+            animation-delay: 5s;
+        }
+
+        @keyframes floatHearts {
+
+            from {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: .4;
+            }
+
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+
+        }
+
+        .hero {
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 160px 40px 40px;
+
+            background:
+                radial-gradient(circle at top left, #ff4d8d22, transparent 40%),
+                radial-gradient(circle at bottom right, #8b5cf622, transparent 40%);
+        }
+
+        .hero-content {
+            max-width: 1000px;
+        }
+
+        .hero h1 {
+
+            font-size: 5.5rem;
+
+            background: linear-gradient(90deg,
+                    #ff6b9d,
+                    #ffb6c1);
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h2 {
+
+            color: #d1d5db;
+
+            margin-bottom: 30px;
+
+            font-size: 2rem;
+        }
+
+        .hero p {
+
+            color: #cbd5e1;
+
+            font-size: 1.3rem;
+
+            line-height: 1.9;
+        }
+
+        .btn {
+
+            display: inline-block;
+
+            margin-top: 45px;
+
+            padding: 18px 40px;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            background: linear-gradient(45deg,
+                    #ff4d8d,
+                    #ff7eb3);
+
+            color: white;
+
+            font-weight: 600;
+
+            transition: .4s;
+        }
+
+        .btn:hover {
+
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 40px rgba(255, 105, 180, .35);
+        }
+
+        .section {
+
+            padding: 120px 10%;
+        }
+
+        .title {
+
+            text-align: center;
+
+            font-size: 3rem;
+
+            margin-bottom: 70px;
+
+            position: relative;
+        }
+
+        .title::after {
+
+            content: "";
+
+            width: 120px;
+
+            height: 4px;
+
+            background: linear-gradient(90deg,
+                    #ff4d8d,
+                    #ffb6c1);
+
+            display: block;
+
+            margin: 20px auto 0;
+
+            border-radius: 999px;
+        }
+
+        .cards {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(300px, 1fr));
+
+            gap: 30px;
+        }
+
+        .card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: rgba(255, 255, 255, .07);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, .15);
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            transition: .4s;
+        }
+
+        .card::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: -50%;
+            left: -50%;
+
+            width: 200%;
+            height: 200%;
+
+            background:
+                radial-gradient(rgba(255, 255, 255, .08),
+                    transparent 70%);
+
+            opacity: 0;
+
+            transition: .5s;
+        }
+
+        .card:hover::before {
+
+            opacity: 1;
+        }
+
+        .card:hover {
+
+            transform: translateY(-10px);
+
+            border-color: #ff6b9d;
+
+            box-shadow:
+                0 20px 50px rgba(255, 105, 180, .2);
+        }
+
+        .card h3 {
+
+            color: #ff9ac2;
+
+            margin-bottom: 18px;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .card p {
+
+            color: #d1d5db;
+
+            line-height: 1.8;
+
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            background: rgba(255, 255, 255, .07);
+
+            backdrop-filter: blur(20px);
+
+            border: 1px solid rgba(255, 255, 255, .12);
+
+            border-radius: 30px;
+
+            padding: 60px;
+        }
+
+        .letter p {
+
+            line-height: 2;
+
+            color: #d1d5db;
+
+            font-size: 1.15rem;
+        }
+
+
+        @media(max-width:900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .hero h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero h2 {
+                font-size: 1.5rem;
+            }
+
+            .title {
+                font-size: 2.2rem;
+            }
+
+            .section {
+                padding: 80px 25px;
+            }
+
+            .letter {
+                padding: 35px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            ❤️ Gracia
+        </div>
+
+        <div class="nav-links">
+
+            <a href="#promises">Promises</a>
+            <a href="#letter">Letter</a>
+            <a href="#love">For You</a>
+            <a href="#final">Forever</a>
+
+        </div>
+
+    </nav>
+
+    <div class="hearts">
+
+        <span>❤️</span>
+        <span>💖</span>
+        <span>💕</span>
+        <span>💗</span>
+        <span>💞</span>
+        <span>❤️</span>
+        <span>💕</span>
+
+    </div>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Happy Birthday Gracii ❤️</h1>
+
+            <h2>The Most Beautiful Person In The World</h2>
+
+            <p>
+
+                From the moment you came into my life,
+                everything became brighter and more beautiful.
+
+                Your smile,
+                your kindness,
+                and the way you care about others
+                make you the most special person I have ever known.
+
+                I am beyond grateful to celebrate another birthday with you,
+                and I hope today brings you all the happiness that you bring into my life every single day.
+
+            </p>
+
+            <a href="#promises" class="btn">
+                Read My Message ❤️
+            </a>
+
+        </div>
+
+    </section>
+    <section id="promises" class="section">
+
+        <h2 class="title">
+            Things I Want You To Always Remember ❤️
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>❤️ I Will Always Be There For You</h3>
+                <p>
+                    No matter what happens, no matter how difficult life becomes,
+                    I promise that you will never face anything alone.
+                    I will always support you, listen to you, and stand beside you.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💞 You Are Beautiful Inside And Out</h3>
+                <p>
+                    Your beauty is not only in your smile or your eyes,
+                    but also in your kindness, your heart, and the way you care about people.
+                    That is what makes you truly unforgettable.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>✨ Your Happiness Means Everything To Me</h3>
+                <p>
+                    Seeing you happy is one of the greatest feelings in my life.
+                    You deserve endless love, endless laughter,
+                    and countless reasons to smile every single day.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>👑 My Princess Forever</h3>
+                <p>
+                    You are elegant, unique, and incredibly precious.
+                    Every day I feel lucky to have someone as amazing as you in my life.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🌸 You Make Everything Better</h3>
+                <p>
+                    Ordinary moments become beautiful because of you.
+                    Your presence alone makes my world brighter,
+                    and life simply feels better with you in it.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💎 You Are One Of A Kind</h3>
+                <p>
+                    There will never be another person exactly like you.
+                    Your uniqueness is what makes you priceless,
+                    and that is something nobody can ever replace.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="letter" class="section">
+
+        <h2 class="title">
+            A Letter To You 💌
+        </h2>
+
+        <div class="letter">
+
+            <p>
+
+                Dear Gracia,
+
+                <br><br>
+
+                Happy Birthday to the most beautiful girl in my life.
+
+                Thank you for always making me smile,
+                supporting me,
+                and filling my days with happiness and love.
+
+                Every single moment with you is special,
+                and I feel incredibly lucky to have you by my side.
+
+                <br><br>
+
+                I hope this new year of your life brings you success,
+                peace,
+                happiness,
+                and every dream that your heart desires.
+
+                Nobody deserves beautiful things more than you do.
+
+                <br><br>
+
+                Never forget how amazing,
+                kind,
+                intelligent,
+                and loved you truly are.
+
+                Thank you for being my girlfriend,
+                my best friend,
+                and one of the greatest blessings in my life.
+
+                <br><br>
+
+                I cannot wait to create more memories with you,
+                celebrate more birthdays together,
+                and continue this beautiful journey side by side.
+
+                <br><br>
+
+                Happy Birthday, Princess.
+
+                I love you so much. ❤️🎂✨
+
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <style>
+        .love-section {
+
+            padding: 140px 20px;
+
+            text-align: center;
+
+            background:
+                radial-gradient(circle, #ff4d8d22, transparent 65%);
+        }
+
+        .love-section h1 {
+
+            font-size: 5rem;
+
+            color: #ff7eb3;
+
+            margin-bottom: 35px;
+
+            text-shadow:
+                0 0 30px rgba(255, 105, 180, .7);
+        }
+
+        .love-section p {
+
+            max-width: 900px;
+
+            margin: auto;
+
+            font-size: 1.3rem;
+
+            line-height: 2;
+
+            color: #e5e7eb;
+        }
+
+
+        .final-message {
+
+            text-align: center;
+
+            padding: 180px 20px;
+
+            position: relative;
+        }
+
+        .final-message::before {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                radial-gradient(circle,
+                    rgba(255, 105, 180, .12),
+                    transparent 70%);
+        }
+
+        .final-message h1 {
+
+            position: relative;
+
+            font-size: 6rem;
+
+            color: #ff6b9d;
+
+            margin-bottom: 25px;
+
+            text-shadow:
+                0 0 40px rgba(255, 105, 180, .8);
+        }
+
+        .final-message h2 {
+
+            position: relative;
+
+            font-size: 3rem;
+
+            margin-bottom: 40px;
+        }
+
+        .final-message p {
+
+            position: relative;
+
+            max-width: 700px;
+
+            margin: auto;
+
+            font-size: 1.3rem;
+
+            line-height: 2.2;
+
+            color: #d1d5db;
+        }
+
+
+        .footer {
+
+            text-align: center;
+
+            padding: 100px 20px;
+
+            border-top:
+                1px solid rgba(255, 255, 255, .1);
+        }
+
+        .footer-heart {
+
+            font-size: 40px;
+
+            margin-bottom: 20px;
+
+            animation: pulse 2s infinite;
+        }
+
+        .footer span {
+
+            display: block;
+
+            margin-top: 15px;
+
+            color: #94a3b8;
+        }
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+        @media(max-width:768px) {
+
+            .love-section h1 {
+                font-size: 3rem;
+            }
+
+            .final-message h1 {
+                font-size: 3.5rem;
+            }
+
+            .final-message h2 {
+                font-size: 2rem;
+            }
+
+        }
+    </style>
+
+
+    <section id="love" class="love-section">
+
+        <h1>❤️ FOR YOU ❤️</h1>
+
+        <p>
+
+            Thank you for being part of my life.
+
+            Thank you for every laugh,
+            every conversation,
+            every memory,
+            and every little moment that made me smile.
+
+            You are one of the most precious people in my world,
+            and I will never stop appreciating you.
+
+            I hope your birthday is filled with happiness,
+            surprises,
+            love,
+            and unforgettable memories.
+
+            Because someone as special as you deserves nothing less.
+
+        </p>
+
+    </section>
+
+
+    <section id="final" class="final-message">
+
+        <h1>I LOVE YOU SO MUCH ❤️</h1>
+
+        <h2>Forever & Always</h2>
+
+        <p>
+
+            Forever supporting you.<br>
+            Forever caring for you.<br>
+            Forever choosing you.<br>
+            Forever believing in you.<br>
+            Forever being proud of you.<br>
+            Forever loving you.<br><br>
+
+            No matter where life takes us,
+            my heart will always belong to you.
+
+        </p>
+
+    </section>
+
+
+    <footer class="footer">
+
+        <div class="footer-heart">
+            ❤️
+        </div>
+
+        <p>
+            Made with endless love by Oliver
+        </p>
+
+        <span>
+            Happy Birthday, Gracia ✨
+        </span>
+
+    </footer>
+
+</body>
+
+</html>
