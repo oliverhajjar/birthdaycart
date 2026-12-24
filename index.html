@@ -24,6 +24,10 @@
     .sparkle { color:#ffe2ee; font-size:1rem; opacity:.4; animation:twinkle 2.8s ease-in-out infinite; } .sparkle:nth-child(6) { top:14%; left:12%; } .sparkle:nth-child(7) { top:28%; right:11%; animation-delay:-1.4s; } .sparkle:nth-child(8) { top:67%; left:8%; animation-delay:-.7s; font-size:.72rem; } .sparkle:nth-child(9) { top:83%; right:17%; animation-delay:-2.1s; }
     @keyframes float-up { from { transform:translateY(0) rotate(0); opacity:0; } 15%,85% { opacity:.3; } to { transform:translateY(-110vh) rotate(28deg); opacity:0; } }
     @keyframes twinkle { 0%,100% { transform:scale(.65) rotate(0); opacity:.18; } 50% { transform:scale(1.25) rotate(30deg); opacity:.85; } }
+    .confetti { position:fixed; top:-2rem; z-index:10; width:9px; height:14px; border-radius:2px; pointer-events:none; animation:confetti-fall var(--fall-time) cubic-bezier(.2,.7,.4,1) forwards; }
+    @keyframes confetti-fall { to { transform:translate(var(--drift),108vh) rotate(var(--spin)); opacity:0; } }
+    .click-sparkle { position:fixed; z-index:11; color:#ffe2ee; font-size:1.3rem; pointer-events:none; transform:translate(-50%,-50%); animation:click-pop .75s ease-out forwards; }
+    @keyframes click-pop { 0% { opacity:0; transform:translate(-50%,-50%) scale(.25) rotate(0); } 30% { opacity:1; } 100% { opacity:0; transform:translate(-50%,-115%) scale(1.35) rotate(65deg); } }
     a { color:inherit; }
     .shell { width:min(1120px,calc(100% - 40px)); margin:auto; }
     .hero { min-height:calc(100svh - 92px); display:grid; place-items:center; padding:72px 0 70px; text-align:center; }
@@ -76,5 +80,30 @@
     <div class="final shell"><span class="section-label">Forever & always</span><h2>I love you<span>so much.</span></h2><p>Forever supporting you. Forever caring for you. Forever choosing you. No matter where life takes us, my heart will always belong to you.</p></div>
   </main>
   <footer>Made with endless love by <strong>Oliver</strong> · Happy Birthday, Gracia ✨</footer>
+  <script>
+    (() => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const colors = ['#f3a9c5', '#ffe0a3', '#cbb8ff', '#fff1f7', '#e795ba'];
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement('i');
+        piece.className = 'confetti';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--drift', `${(Math.random() - .5) * 24}vw`);
+        piece.style.setProperty('--spin', `${360 + Math.random() * 720}deg`);
+        piece.style.setProperty('--fall-time', `${2.6 + Math.random() * 2.1}s`);
+        piece.style.animationDelay = `${Math.random() * .8}s`;
+        document.body.append(piece);
+        piece.addEventListener('animationend', () => piece.remove());
+      }
+      addEventListener('pointerdown', event => {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'click-sparkle'; sparkle.textContent = '✦';
+        sparkle.style.left = `${event.clientX}px`; sparkle.style.top = `${event.clientY}px`;
+        document.body.append(sparkle);
+        sparkle.addEventListener('animationend', () => sparkle.remove());
+      });
+    })();
+  </script>
 </body>
 </html>
