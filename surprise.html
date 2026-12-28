@@ -1,0 +1,340 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#160e1b">
+<title>One More Surprise for Gracia ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #fff8fb;
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(ellipse at 10% 10%, #713050 0%, transparent 35%),
+    radial-gradient(ellipse at 90% 30%, #482b61 0%, transparent 35%),
+    linear-gradient(145deg, #160e1b, #24152c, #120c17);
+}
+
+.back {
+  position: absolute;
+  top: 25px;
+  left: 7%;
+  color: #d6bdcd;
+  text-decoration: none;
+  z-index: 5;
+}
+
+.back:hover {
+  color: #f2a8c5;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 90px 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.content {
+  max-width: 750px;
+  width: 100%;
+}
+
+.label {
+  color: #f2a8c5;
+  letter-spacing: 4px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  margin: 25px 0 15px;
+}
+
+h1 span {
+  color: #f2a8c5;
+  font-style: italic;
+}
+
+.subtitle {
+  color: #d6bdcd;
+  line-height: 1.9;
+  max-width: 500px;
+  margin: auto;
+}
+
+.envelope-area {
+  margin-top: 65px;
+}
+
+.envelope {
+  position: relative;
+  width: 190px;
+  height: 130px;
+  margin: auto;
+  background: #e99abb;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 15px 60px #f2a8c555;
+  transition: transform .4s;
+}
+
+.envelope:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+.envelope::before {
+  content: "♡";
+  position: absolute;
+  z-index: 3;
+  top: 43px;
+  left: 75px;
+  font-size: 40px;
+  color: #6a2948;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 95px solid transparent;
+  border-right: 95px solid transparent;
+  border-top: 75px solid #ffc5da;
+  transform-origin: top;
+  transition: transform .7s;
+}
+
+.envelope.open::after {
+  transform: rotateX(180deg);
+}
+
+.click-text {
+  margin-top: 25px;
+  color: #f2a8c5;
+  font-size: 12px;
+  letter-spacing: 3px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; }
+}
+
+.message {
+  display: none;
+  max-width: 650px;
+  margin: 55px auto 0;
+  padding: 40px;
+  text-align: left;
+  border: 1px solid #ffffff25;
+  border-radius: 25px;
+  background: rgba(255,255,255,.05);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 25px 80px rgba(0,0,0,.2);
+}
+
+.message.show {
+  display: block;
+  animation: appear 1s ease forwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message h2 {
+  font-family: "Playfair Display", serif;
+  color: #f2a8c5;
+  font-size: 2rem;
+  margin-bottom: 25px;
+}
+
+.message p {
+  color: #f4e3eb;
+  line-height: 2;
+  margin-bottom: 20px;
+}
+
+.signature {
+  color: #f2a8c5 !important;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.3rem;
+}
+
+.heart {
+  position: fixed;
+  bottom: -40px;
+  pointer-events: none;
+  color: #f2a8c5;
+  animation: floatUp linear forwards;
+  z-index: 10;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@media(max-width: 600px) {
+  .message {
+    padding: 25px;
+  }
+
+  .message h2 {
+    font-size: 1.7rem;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<a href="index.html" class="back">← Back</a>
+
+<main class="container">
+<div class="content">
+
+  <div class="label">Something special for you ♡</div>
+
+  <h1>Just for <span>you.</span></h1>
+
+  <p class="subtitle">
+    I have one last little thing I wanted to give you.
+    Something straight from my heart.
+  </p>
+
+  <div class="envelope-area">
+
+    <div class="envelope" id="envelope"></div>
+
+    <div class="click-text" id="clickText">
+      OPEN YOUR LITTLE LETTER ✨
+    </div>
+
+  </div>
+
+  <article class="message" id="message">
+
+    <h2>My beautiful Gracia, ♡</h2>
+
+    <p>
+      If I could give you one thing in this world,
+      it would be the ability to see yourself through my eyes.
+      Then you would finally understand how special you really are.
+    </p>
+
+    <p>
+      I hope you never stop smiling, never stop dreaming,
+      and never forget that you deserve every beautiful thing
+      life has to offer.
+    </p>
+
+    <p>
+      I don't need a special occasion to tell you how much
+      you mean to me, but today gives me another reason
+      to remind you.
+    </p>
+
+    <p>
+      Thank you for being you. Thank you for being part
+      of my life. And thank you for giving me so many
+      reasons to be happy.
+    </p>
+
+    <p class="signature">
+      You will always have a special place in my heart.
+      I love you, Gracia. ❤️
+    </p>
+
+    <p style="text-align:right;color:#f2a8c5">
+      — Oliver ♡
+    </p>
+
+  </article>
+
+</div>
+</main>
+
+<script>
+const envelope = document.getElementById("envelope");
+const message = document.getElementById("message");
+const clickText = document.getElementById("clickText");
+
+let opened = false;
+
+envelope.addEventListener("click", () => {
+  if (opened) return;
+
+  opened = true;
+
+  envelope.classList.add("open");
+  clickText.style.display = "none";
+
+  setTimeout(() => {
+    message.classList.add("show");
+    message.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }, 500);
+
+  const symbols = ["♡", "♥", "✨", "✦"];
+
+  for (let i = 0; i < 45; i++) {
+    const heart = document.createElement("span");
+
+    heart.textContent =
+      symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.className = "heart";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 8) + "s";
+
+    document.body.appendChild(heart);
+
+    heart.addEventListener("animationend", () => {
+      heart.remove();
+    }, { once: true });
+  }
+});
+</script>
+
+</body>
+</html>
